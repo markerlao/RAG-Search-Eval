@@ -1,0 +1,251 @@
+{
+ "version": "v2.0",
+ "data": [
+  {
+   "title": "Solar_System",
+   "paragraphs": [
+    {
+     "context": "Mercury is the closest planet to the Sun. It takes 88 days to orbit.",
+     "qas": [
+      {
+       "id": "s1",
+       "question": "Which planet is closest to the Sun?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "Mercury",
+         "answer_start": 0
+        },
+        {
+         "text": "Mercury",
+         "answer_start": 0
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "question": "How long does Mercury take to orbit?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "88 days",
+         "answer_start": 51
+        }
+       ]
+      },
+      {
+       "id": "s3",
+       "question": "How many moons does Mercury have?",
+       "is_impossible": true,
+       "answers": []
+      }
+     ]
+    },
+    {
+     "context": "Jupiter is the largest planet. It has a Great Red Spot.",
+     "qas": [
+      {
+       "id": "s4",
+       "question": "What is the largest planet?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "Jupiter",
+         "answer_start": 5
+        },
+        {
+         "text": "Jupiter",
+         "answer_start": 0
+        }
+       ]
+      },
+      {
+       "id": "s5",
+       "question": "What spot does Jupiter have?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "Great Red Spot",
+         "answer_start": 40
+        }
+       ]
+      },
+      {
+       "id": "s6",
+       "question": "  which planet is closest to the sun?  ",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "Jupiter",
+         "answer_start": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Amazon_River",
+   "paragraphs": [
+    {
+     "context": "The Amazon flows through Peru, Colombia and Brazil.",
+     "qas": [
+      {
+       "id": "a1",
+       "question": "What river flows through Peru?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "Amazon",
+         "answer_start": 4
+        }
+       ]
+      },
+      {
+       "id": "a2",
+       "question": "Where does the Amazon start flowing?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "Peru",
+         "answer_start": 25
+        }
+       ]
+      },
+      {
+       "id": "a3",
+       "question": "Which large country does it cross?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "Brazil",
+         "answer_start": 44
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "context": "The river empties into the Atlantic Ocean near Belém.",
+     "qas": [
+      {
+       "id": "a4",
+       "question": "What ocean does the river reach?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "Atlantic Ocean",
+         "answer_start": 27
+        }
+       ]
+      },
+      {
+       "id": "a5",
+       "question": "Which city is near the mouth?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "Belém",
+         "answer_start": 47
+        }
+       ]
+      },
+      {
+       "id": "a6",
+       "question": "What does the river empty into?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "Atlantic",
+         "answer_start": 0
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Printing_press",
+   "paragraphs": [
+    {
+     "context": "Johannes Gutenberg built a printing press in Mainz around 1440.",
+     "qas": [
+      {
+       "id": "g1",
+       "question": "Who built the printing press?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "Johannes Gutenberg",
+         "answer_start": 0
+        }
+       ]
+      },
+      {
+       "id": "g2",
+       "question": "In what city was it built?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "Mainz",
+         "answer_start": 45
+        }
+       ]
+      },
+      {
+       "id": "g3",
+       "question": "Around what year was it built?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "1440",
+         "answer_start": 58
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "context": "The press used movable metal type and oil-based ink.",
+     "qas": [
+      {
+       "id": "g4",
+       "question": "What kind of type did the press use?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "movable metal type",
+         "answer_start": 15
+        }
+       ]
+      },
+      {
+       "id": "g5",
+       "question": "What kind of ink was used?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "oil-based",
+         "answer_start": 38
+        }
+       ]
+      },
+      {
+       "id": "g6",
+       "question": "What did the press print on first?",
+       "is_impossible": false,
+       "answers": [
+        {
+         "text": "press",
+         "answer_start": 4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
