@@ -1,0 +1,35 @@
+import os
+import time
+
+DEFAULT_MODEL = "gemini-2.5-flash"
+
+
+class GeminiClient:
+    def __init__(self, model=DEFAULT_MODEL, client=None):
+        if client is None:
+            key = os.environ.get("GEMINI_API_KEY")
+            if not key:
+                raise RuntimeError("GEMINI_API_KEY is not set, export it before using GeminiClient")
+            # imported late so tests don't need the sdk or a key
+            from google import genai
+
+            client = genai.Client(api_key=key)
+        self.client = client
+        self.model = model
+        # one entry per call, needed later to report latency and cost per query
+        self.calls = []
+
+    def generate(self, prompt):
+        start = time.perf_counter()
+        response = self.client.models.generate_content(model=self.model, contents=prompt)
+        seconds = time.perf_counter() - start
+
+        usage = response.usage_metadata
+        self.calls.append(
+            {
+                "input_tokens": getattr(usage, "prompt_token_count", None) or 0,
+                "output_tokens": getattr(usage, "candidates_token_count", None) or 0,
+                "seconds": seconds,
+            }
+        )
+        return response.text or ""
