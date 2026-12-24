@@ -2,7 +2,7 @@
 
 A small retrieval-augmented QA pipeline that I measure instead of eyeballing: vector search, then a cross-encoder reranker, scored with recall@k and MRR that I compute myself.
 
-Status: day 2 of 5. Corpus, questions, chunking, embeddings and the vector index are in. The eval harness (recall@k, MRR) and the reranker come next.
+Status: day 3 of 5. Corpus, questions, chunking, the vector index and the retrieval eval are in. The cross-encoder reranker comes next.
 
 ## Data
 
@@ -44,6 +44,24 @@ python -m rag.index search "Where did the Normans and Byzantines sign the peace 
 
 SQuAD marks one source paragraph per question, but another passage can answer it too, and a strict eval would count that as a miss. `python -m rag.labels` writes `eval/labels_to_do.csv`: 30 questions spread across the articles, with the top 5 retrieved passages for each. Fill `relevant` with 1 if the passage alone answers the question, 0 if not. Rows for the SQuAD paragraph (`is_squad_gold` = 1) are already set to 1. The script won't overwrite the file once it exists, so labels can't get wiped by a re-run.
 
+## Retrieval eval
+
+`rag/evaluate.py` runs all 120 questions through the retriever, asks for the top 10 passages, and scores where the relevant ones land. A passage counts as relevant if it's the SQuAD paragraph the question was written from, or if it's marked 1 in `eval/labels_to_do.csv`.
+
+- recall@k: the share of a question's relevant passages that show up in the top k, averaged over questions. With only the SQuAD paragraph as the label, this is just "did the right paragraph make the top k".
+- MRR@10: 1 / rank of the first relevant passage, or 0 if none is in the top 10, averaged over questions.
+- Latency: wall time of one search call (embedding the question plus the scan over every chunk), per question, on CPU. The first query is run once before timing because it's slower while torch warms up.
+
+120 questions isn't many, so each average comes with a 95% interval from a bootstrap: resample the per-question scores with replacement 2,000 times (seed 0) and take the 2.5th and 97.5th percentiles of the means.
+
+The numbers come from the manual `eval` workflow (Actions tab, Run workflow), which commits `results/retrieval_eval.json` (averages, intervals, latency) and `results/retrieval_per_question.csv` (one row per question, handy for finding the misses). Locally, after `python -m rag.index build`:
+
+```
+python -m rag.evaluate
+```
+
+Retrieval alone makes no LLM calls, so there's no cost per query yet. That comes with answer generation on day 5. The before/after reranking table goes here on day 4.
+
 ## Run it
 
 ```
@@ -73,4 +91,6 @@ Built with AI coding assistance. The design decisions below are mine.
 - Why record tokens and latency on every LLM call from day 1?
 - Why 120-word chunks with 30 words of overlap, and why put the title in front of each chunk?
 - What would you change if the questions came from real users?
+- Why recall@k as "share of relevant passages found" instead of "at least one relevant passage found"? Which one matters for answering?
+- Why a bootstrap interval instead of just the average, and what does a wide interval tell you?
 -->
