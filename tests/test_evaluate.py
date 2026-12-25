@@ -7,6 +7,7 @@ from rag.chunking import Chunker
 from rag.evaluate import (
     Evaluator,
     bootstrap_ci,
+    compare_runs,
     load_hand_labels,
     recall_at_k,
     reciprocal_rank,
@@ -111,6 +112,62 @@ def test_write_results(tmp_path):
     assert json.loads(text) == summary
     with open(tmp_path / "out" / "retrieval_per_question.csv", encoding="utf-8", newline="") as f:
         assert len(list(csv.DictReader(f))) == len(rows)
+
+
+def test_write_results_name(tmp_path):
+    evaluator = Evaluator(StubRetriever(RANKED))
+    rows = evaluator.run(QUESTIONS)
+    summary = evaluator.summarise(rows)
+    write_results(rows, summary, tmp_path / "default")
+    write_results(rows, summary, tmp_path / "other", name="reranked")
+    default = sorted(path.name for path in (tmp_path / "default").iterdir())
+    other = sorted(path.name for path in (tmp_path / "other").iterdir())
+    assert default == ["retrieval_eval.json", "retrieval_per_question.csv"]
+    assert other == ["reranked_eval.json", "reranked_per_question.csv"]
+
+
+def make_row(qid, rank, latency):
+    ranked = ["x"] * 10
+    if rank:
+        ranked[rank - 1] = "gold"
+    row = {"question_id": qid, "first_relevant_rank": rank, "latency_ms": latency}
+    for k in (1, 3, 5, 10):
+        row[f"recall@{k}"] = recall_at_k(ranked, {"gold"}, k)
+    row["rr@10"] = reciprocal_rank(ranked, {"gold"}, 10)
+    return row
+
+
+def test_compare_runs():
+    before = [make_row("q1", 0, 1.0), make_row("q2", 1, 2.0), make_row("q3", 3, 3.0)]
+    # different order on purpose, rows are matched by id
+    after = [make_row("q3", 3, 8.0), make_row("q1", 2, 31.0), make_row("q2", 0, 22.0)]
+    compare = compare_runs(before, after)
+
+    assert compare["questions"] == 3
+    assert compare["first_relevant_rank"] == {"improved": 1, "worse": 1, "same": 1}
+    recall1 = compare["metrics"]["recall@1"]
+    assert (recall1["before"], recall1["after"], recall1["delta"]["mean"]) == (0.3333, 0.0, -0.3333)
+    mrr = compare["metrics"]["mrr@10"]
+    assert (mrr["before"], mrr["after"], mrr["delta"]["mean"]) == (0.4444, 0.2778, -0.1667)
+    # median of the differences (30, 20, 5), which isn't the difference of the medians
+    assert compare["latency_ms"] == {
+        "before_median": 2.0,
+        "after_median": 22.0,
+        "added_median": 20.0,
+    }
+
+
+def test_compare_runs_identical():
+    rows = [make_row("q1", 0, 1.0), make_row("q2", 1, 2.0)]
+    compare = compare_runs(rows, rows)
+    for metric in compare["metrics"].values():
+        assert metric["delta"] == {"mean": 0.0, "low": 0.0, "high": 0.0}
+    assert compare["first_relevant_rank"] == {"improved": 0, "worse": 0, "same": 2}
+
+
+def test_compare_runs_mismatched_ids():
+    with pytest.raises(ValueError):
+        compare_runs([make_row("q1", 1, 1.0)], [make_row("q2", 1, 1.0)])
 
 
 def test_end_to_end(passages, fake_embedder):
