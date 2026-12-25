@@ -5,6 +5,7 @@ import numpy as np
 import pytest
 
 from rag.embed import Embedder
+from rag.rerank import Reranker
 
 
 class FakeModel:
@@ -29,6 +30,27 @@ class FakeModel:
 @pytest.fixture
 def fake_embedder():
     return Embedder(model=FakeModel())
+
+
+class FakeCrossEncoder:
+    def __init__(self):
+        self.calls = 0
+        self.last_pairs = None
+
+    def predict(self, pairs):
+        self.calls += 1
+        self.last_pairs = pairs
+        scores = []
+        for question, text in pairs:
+            question_words = set(re.split(r"[^a-z0-9]+", question.lower()))
+            text_words = set(re.split(r"[^a-z0-9]+", text.lower()))
+            scores.append(len((question_words & text_words) - {""}))
+        return np.array(scores, dtype=np.float32)
+
+
+@pytest.fixture
+def fake_reranker():
+    return Reranker(model=FakeCrossEncoder())
 
 
 @pytest.fixture
