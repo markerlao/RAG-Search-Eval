@@ -1,0 +1,63 @@
+{
+  "questions": 120,
+  "metrics": {
+    "recall@1": {
+      "before": 0.6583,
+      "after": 0.9,
+      "delta": {
+        "mean": 0.2417,
+        "low": 0.1667,
+        "high": 0.325
+      }
+    },
+    "recall@3": {
+      "before": 0.8417,
+      "after": 0.95,
+      "delta": {
+        "mean": 0.1083,
+        "low": 0.0417,
+        "high": 0.175
+      }
+    },
+    "recall@5": {
+      "before": 0.9083,
+      "after": 0.9667,
+      "delta": {
+        "mean": 0.0583,
+        "low": 0.0083,
+        "high": 0.1167
+      }
+    },
+    "recall@10": {
+      "before": 0.975,
+      "after": 0.9667,
+      "delta": {
+        "mean": -0.0083,
+        "low": -0.0417,
+        "high": 0.0167
+      }
+    },
+    "mrr@10": {
+      "before": 0.7607,
+      "after": 0.9246,
+      "delta": {
+        "mean": 0.1639,
+        "low": 0.1079,
+        "high": 0.2252
+      }
+    }
+  },
+  "first_relevant_rank": {
+    "improved": 32,
+    "worse": 3,
+    "same": 85
+  },
+  "latency_ms": {
+    "before_median": 18.349,
+    "after_median": 468.221,
+    "added_median": 448.667
+  },
+  "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "candidates": 20,
+  "embed_model": "sentence-transformers/all-MiniLM-L6-v2"
+}

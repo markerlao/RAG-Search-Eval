@@ -31,9 +31,9 @@
     "high": 0.8197
   },
   "latency_ms": {
-    "median": 14.977,
-    "p95": 33.048,
-    "mean": 19.72
+    "median": 18.349,
+    "p95": 30.004,
+    "mean": 21.104
   },
   "not_found_in_top_10": 3
 }
