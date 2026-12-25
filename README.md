@@ -2,7 +2,7 @@
 
 A small retrieval-augmented QA pipeline that I measure instead of eyeballing: vector search, then a cross-encoder reranker, scored with recall@k and MRR that I compute myself.
 
-Status: day 3 of 5. Corpus, questions, chunking, the vector index and the retrieval eval are in. The cross-encoder reranker comes next.
+Status: day 4 of 5. Corpus, questions, chunking, the vector index, the retrieval eval and the cross-encoder reranker are in. Answer generation with Gemini comes next.
 
 ## Data
 
@@ -60,7 +60,21 @@ The numbers come from the manual `eval` workflow (Actions tab, Run workflow), wh
 python -m rag.evaluate
 ```
 
-Retrieval alone makes no LLM calls, so there's no cost per query yet. That comes with answer generation on day 5. The before/after reranking table goes here on day 4.
+Retrieval alone makes no LLM calls, so there's no cost per query yet. That comes with answer generation on day 5.
+
+## Reranking
+
+The embedding model scores the question and each chunk separately, so it only sees whether they land near each other in vector space. A cross-encoder reads the question and the chunk together and gives one relevance score for the pair. That's slower, so it only runs on a short list.
+
+`rag/rerank.py` takes the top 20 passages from vector search (the best chunk for each), scores every (question, chunk) pair with [cross-encoder/ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) (Apache-2.0), and re-sorts by that score. Ties keep the vector-search order. `RerankingRetriever` has the same `search()` as the plain retriever, so the eval code runs unchanged on both.
+
+Two limits. Only the best chunk of each passage gets rescored, so if the answer sits in a different chunk of that passage the reranker never sees it. And anything vector search ranks below 20 can't be pulled back up.
+
+`python -m rag.evaluate --rerank` runs both pipelines on the same 120 questions in one process, so the latency numbers come from the same machine. Since every question is answered twice, the comparison bootstraps the per-question differences (reranked minus plain) instead of comparing two separate intervals. An interval for the difference that stays above 0 means the gain isn't just a few lucky questions. It writes `results/reranked_eval.json`, `results/reranked_per_question.csv` and `results/rerank_compare.json`. The manual `eval` workflow now runs with `--rerank`.
+
+Results table: filled in from the first `eval` run with the reranker.
+
+One catch for later: the hand-label sheet was built from vector search's top 5. If the reranker lifts a passage that also answers the question from lower down, nobody labelled it, so it counts as a miss.
 
 ## Run it
 
@@ -78,6 +92,7 @@ Tests never call Gemini or download a model. `rag/llm.py` takes a fake client in
 - [NirDiamant/RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) for the reranking and evaluation techniques. It uses a custom non-commercial license, so I only borrow ideas and no code is copied.
 - [explodinggradients/ragas](https://github.com/explodinggradients/ragas) (Apache-2.0) for evaluation ideas.
 - [sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (Apache-2.0) for the embeddings.
+- [cross-encoder/ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) (Apache-2.0) for reranking.
 - [SQuAD 2.0](https://rajpurkar.github.io/SQuAD-explorer/) by Rajpurkar et al. (CC BY-SA 4.0) for the passages and questions.
 
 Built with AI coding assistance. The design decisions below are mine.
@@ -93,4 +108,7 @@ Built with AI coding assistance. The design decisions below are mine.
 - What would you change if the questions came from real users?
 - Why recall@k as "share of relevant passages found" instead of "at least one relevant passage found"? Which one matters for answering?
 - Why a bootstrap interval instead of just the average, and what does a wide interval tell you?
+- Why rerank 20 candidates and not 10 or 50? What does each extra candidate cost per query?
+- Why rerank one chunk per passage instead of every chunk? When would that lose an answer?
+- Is the extra latency from reranking worth the gain here? Where would you draw the line?
 -->
