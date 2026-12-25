@@ -72,7 +72,18 @@ Two limits. Only the best chunk of each passage gets rescored, so if the answer 
 
 `python -m rag.evaluate --rerank` runs both pipelines on the same 120 questions in one process, so the latency numbers come from the same machine. Since every question is answered twice, the comparison bootstraps the per-question differences (reranked minus plain) instead of comparing two separate intervals. An interval for the difference that stays above 0 means the gain isn't just a few lucky questions. It writes `results/reranked_eval.json`, `results/reranked_per_question.csv` and `results/rerank_compare.json`. The manual `eval` workflow now runs with `--rerank`.
 
-Results table: filled in from the first `eval` run with the reranker.
+Results from the `eval` workflow (run 51786549260, Actions runner CPU), 120 questions, SQuAD paragraph as the only label (0 hand-labelled yet). The delta interval is the paired bootstrap described above.
+
+| Metric | Vector search | + reranker | Change [95% interval] |
+|---|---|---|---|
+| recall@1 | 0.658 | 0.900 | +0.242 [+0.167, +0.325] |
+| recall@3 | 0.842 | 0.950 | +0.108 [+0.042, +0.175] |
+| recall@5 | 0.908 | 0.967 | +0.058 [+0.008, +0.117] |
+| recall@10 | 0.975 | 0.967 | -0.008 [-0.042, +0.017] |
+| MRR@10 | 0.761 | 0.925 | +0.164 [+0.108, +0.225] |
+| Median latency per query | 18.3 ms | 468.2 ms | +448.7 ms |
+
+The first relevant passage moved up for 32 questions, down for 3, and stayed put for 85. The right paragraph is now first for 108 of 120 questions. The cost is speed: scoring 20 pairs with the cross-encoder on CPU adds about 0.45 s per query (p95 588 ms for the whole reranked search). recall@10 dipped by one question, and its interval includes 0, so the reranker mostly reorders what vector search already found.
 
 One catch for later: the hand-label sheet was built from vector search's top 5. If the reranker lifts a passage that also answers the question from lower down, nobody labelled it, so it counts as a miss.
 
