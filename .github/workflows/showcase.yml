@@ -1,0 +1,43 @@
+name: showcase
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  showcase:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # CPU wheel, otherwise pip pulls ~2GB of CUDA libs we never use
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: >-
+          pip install -r requirements.txt streamlit==1.69.0 pandas matplotlib==3.11.2
+          playwright==1.63.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/make_charts.py
+      - name: start the app
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          streamlit run app/main.py --server.headless true --server.port 8501 &
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:8501/_stcore/health && exit 0
+            sleep 2
+          done
+          exit 1
+      - run: python scripts/screenshot_app.py
+        env:
+          # only so the script knows to wait for the answer
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: commit the images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/img
+          git diff --cached --quiet || (git commit -m "update charts and app screenshot" && git push)
