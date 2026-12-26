@@ -33,7 +33,7 @@ def test_rows(sheet, passages):
     assert list(rows[0]) == COLUMNS
     assert [r["rank"] for r in rows] == [1, 2]
     assert [r["passage_id"] for r in rows] == ["p1", "p0"]
-    assert [r["is_squad_gold"] for r in rows] == [0, 1]
+    assert [r["is_gold"] for r in rows] == [0, 1]
     assert [r["relevant"] for r in rows] == ["", "1"]
     assert rows[0]["answers"] == "Lava | crater"
     assert rows[1]["passage_text"] == passages[0]["text"]
