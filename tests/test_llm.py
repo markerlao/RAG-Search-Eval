@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from rag.llm import DEFAULT_MODEL, GeminiClient
+from rag.llm import DEFAULT_MODEL, GeminiClient, call_cost
 
 
 class FakeModels:
@@ -21,13 +21,14 @@ class FakeClient:
 
 
 def test_generate_returns_text_and_records_call():
-    usage = SimpleNamespace(prompt_token_count=7, candidates_token_count=3)
+    usage = SimpleNamespace(prompt_token_count=7, candidates_token_count=3, thoughts_token_count=5)
     llm = GeminiClient(client=FakeClient("answer", usage))
 
     assert llm.generate("question") == "answer"
     assert len(llm.calls) == 1
     assert llm.calls[0]["input_tokens"] == 7
     assert llm.calls[0]["output_tokens"] == 3
+    assert llm.calls[0]["thinking_tokens"] == 5
     assert llm.calls[0]["seconds"] >= 0
 
 
@@ -43,6 +44,44 @@ def test_missing_usage_and_text():
     assert llm.generate("question") == ""
     assert llm.calls[0]["input_tokens"] == 0
     assert llm.calls[0]["output_tokens"] == 0
+    assert llm.calls[0]["thinking_tokens"] == 0
+
+
+class FlakyModels:
+    def __init__(self, failures):
+        self.failures = failures
+        self.attempts = 0
+
+    def generate_content(self, model, contents):
+        self.attempts += 1
+        if self.attempts <= self.failures:
+            raise ConnectionError("429")
+        return SimpleNamespace(text="ok", usage_metadata=None)
+
+
+def test_retries_then_succeeds():
+    waits = []
+    client = SimpleNamespace(models=FlakyModels(2))
+    llm = GeminiClient(client=client, retry_wait=20, sleep=waits.append)
+    assert llm.generate("question") == "ok"
+    assert waits == [20, 40]
+    assert len(llm.calls) == 1
+
+
+def test_gives_up_after_last_retry():
+    waits = []
+    models = FlakyModels(10)
+    llm = GeminiClient(client=SimpleNamespace(models=models), retries=3, sleep=waits.append)
+    with pytest.raises(ConnectionError):
+        llm.generate("question")
+    assert models.attempts == 4
+    assert waits == [20, 40, 60]
+    assert llm.calls == []
+
+
+def test_call_cost():
+    call = {"input_tokens": 1_000_000, "output_tokens": 400_000, "thinking_tokens": 600_000}
+    assert call_cost(call) == pytest.approx(0.30 + 2.50)
 
 
 def test_missing_api_key(monkeypatch):
