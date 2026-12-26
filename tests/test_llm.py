@@ -88,3 +88,28 @@ def test_missing_api_key(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
         GeminiClient()
+
+
+class CodedError(Exception):
+    def __init__(self, code):
+        super().__init__(str(code))
+        self.code = code
+
+
+class AlwaysFails:
+    def __init__(self, code):
+        self.code = code
+        self.tries = 0
+
+    def generate_content(self, model, contents):
+        self.tries += 1
+        raise CodedError(self.code)
+
+
+@pytest.mark.parametrize("code, tries", [(404, 1), (400, 1), (429, 4), (503, 4)])
+def test_only_retries_errors_that_can_clear(code, tries):
+    models = AlwaysFails(code)
+    llm = GeminiClient(client=SimpleNamespace(models=models), retries=3, sleep=lambda s: None)
+    with pytest.raises(CodedError):
+        llm.generate("q")
+    assert models.tries == tries
