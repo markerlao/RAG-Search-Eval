@@ -1,8 +1,42 @@
 # RAG-Search-Eval
 
-A small retrieval-augmented QA pipeline that I measure instead of eyeballing: vector search, then a cross-encoder reranker, scored with recall@k and MRR that I compute myself.
+A search over Wikipedia articles about six viral streamers and YouTubers. Ask a question and Gemini answers from the top passages and cites them. Every step is measured: recall@k and MRR for the search (computed by my own code), then answer accuracy, latency and cost per question. It runs as a Streamlit app and as a FastAPI endpoint in a Docker image.
 
-Status: day 4 of 5. The search runs over Wikipedia articles about six viral streamers and YouTubers. Corpus, questions, chunking, the vector index, the retrieval eval and the cross-encoder reranker are in. Answer generation with Gemini comes next.
+![App: a question, the cited answer, and vector search vs reranked results side by side](docs/img/app.png)
+
+```mermaid
+flowchart LR
+    Q[Question] --> E[Embed with MiniLM]
+    E --> V[Vector search<br/>top 20 passages]
+    V --> R[Cross-encoder rerank]
+    R --> T[Top 5 paragraphs<br/>numbered as sources]
+    T --> G[Gemini 3.5 Flash-Lite]
+    G --> A[Answer with citations]
+    W[Wikipedia articles] --> C[Paragraphs to 120-word chunks] --> I[(numpy index)]
+    I --> V
+```
+
+## Results
+
+All 120 questions, on the GitHub Actions runner CPU. Retrieval from the `eval` workflow (run 51897021312), answers from the `answer-eval` workflow (run 51951646999, rescored in PR #13 after a matching fix). Brackets are 95% bootstrap intervals.
+
+| Search | Vector search | + reranker |
+|---|---|---|
+| recall@5 | 0.917 | 0.963 |
+| MRR@10 | 0.763 | 0.926 |
+| Relevant passage at rank 1 | 79 of 120 | 108 of 120 |
+| Median latency per query | 6.2 ms | 464.5 ms |
+
+| Answers (reranked top 5 + gemini-3.5-flash-lite) | |
+|---|---|
+| Answer contains the expected phrase | 0.975 [0.942, 1.000] (117 of 120) |
+| Cites a relevant passage | 0.967 [0.933, 0.992] |
+| Said "I don't know" | 3 of 120 |
+| Median time per question (search + answer) | 1.18 s (p95 4.76 s) |
+| Tokens per question (average) | 745 in, 20 out, 0 thinking |
+| Cost per question at the paid list price | $0.00027 ($0.033 for all 120) |
+
+![Recall@k and MRR, vector search vs reranked, with 95% intervals](docs/img/rerank.png)
 
 ## Data
 
@@ -61,8 +95,6 @@ The numbers come from the manual `eval` workflow (Actions tab, Run workflow), wh
 python -m rag.evaluate
 ```
 
-Retrieval alone makes no LLM calls, so there's no cost per query yet. That comes with answer generation on day 5.
-
 ## Reranking
 
 The embedding model scores the question and each chunk separately, so it only sees whether they land near each other in vector space. A cross-encoder reads the question and the chunk together and gives one relevance score for the pair. That's slower, so it only runs on a short list.
@@ -88,6 +120,57 @@ The first relevant passage moved up for 34 questions, down for 4, and stayed put
 
 One catch for later: the hand-label sheet was built from vector search's top 5. If the reranker lifts a passage that also answers the question from lower down, nobody labelled it, so it counts as a miss.
 
+## Answers with Gemini
+
+`rag/answer.py` takes the top 5 passages after reranking and sends the full paragraphs to Gemini as numbered sources. Whole paragraphs, since the chunk that matched can stop before the answer. The prompt asks for one or two sentences with inline citations like [1], or exactly "I don't know" if the sources don't have it. The model is gemini-3.5-flash-lite. I started on gemini-2.5-flash, but Google now returns 404 for it on new keys.
+
+```
+export GEMINI_API_KEY=...
+python -m rag.answer ask "which record label signed IShowSpeed"
+```
+
+The answer eval runs all 120 questions through that pipeline and records, per question:
+
+- whether the answer contains the expected phrase from the question set. Case, punctuation, possessives and the [n] citations are ignored, and it has to match whole words, so "AMP" doesn't count inside "example". It's a strict check: a right answer worded differently ("Warner" instead of "Warner Records") counts as wrong.
+- whether it cites at least one relevant passage (the source paragraph, or one I hand-labelled)
+- whether it said "I don't know"
+- time for the search, time for the Gemini call and the total. The pause between questions isn't counted.
+- input, output and thinking tokens from the API response, and cost at $0.30 / $2.50 per 1M input / output tokens
+
+The manual `answer-eval` workflow runs it with the `GEMINI_API_KEY` secret and waits 7 seconds between questions to stay under the free tier's rate limit, so a full run takes about 20 minutes. It commits `results/answer_eval.json` and `results/answer_per_question.csv`. Failed calls are retried on rate limits and server errors only. A question that still fails scores 0, and 3 failures in a row stop the run. `python -m rag.answer rescore` re-marks the saved answers without calling the API, for when the scoring rule changes.
+
+All three "I don't know" answers (q024, q043, q106) come from search, not from Gemini: none of their top 5 sources was relevant. The reranker had the source paragraph at rank 6 for q024 and q106, and outside the top 10 for q043. Gemini refused instead of guessing on all three. The cost is the paid-tier list price. On the free tier these calls cost nothing, but the rate limit is why a run is slow.
+
+## API and Docker
+
+`api/main.py` serves the same pipeline with FastAPI:
+
+```
+uvicorn api.main:app --port 8000
+curl -X POST localhost:8000/ask -H "Content-Type: application/json" \
+  -d '{"question": "which record label signed IShowSpeed", "k": 5}'
+```
+
+It returns the answer, the numbered sources with scores, the cited passage ids, the timings, tokens and cost. `GET /health` is there for container checks. Without `GEMINI_API_KEY` it answers 503. The models load on the first request, and one request runs at a time, since the answerer is shared.
+
+The `Dockerfile` downloads both models at build time, so a new container doesn't fetch them on its first request. CI builds the image on every push.
+
+```
+docker build -t rag-search-eval .
+docker run -p 8000:8000 -e GEMINI_API_KEY=... rag-search-eval
+```
+
+## App
+
+`app/main.py` is a Streamlit page. Pick an example question or type one, and it shows the cited answer, the top 5 from vector search next to the top 5 after reranking (with a tick on the source paragraph for questions from the set), and the overall results. Adding `?q=your question` to the URL runs it straight away. Without a key it still shows the search part.
+
+```
+pip install -r app/requirements.txt
+streamlit run app/main.py
+```
+
+On Streamlit Community Cloud, point it at `app/main.py` and add `GEMINI_API_KEY` under the app's secrets. The manual `showcase` workflow redraws the charts and takes the app screenshot (`scripts/make_charts.py`, `scripts/screenshot_app.py`) and commits them to `docs/img/`.
+
 ## Run it
 
 ```
@@ -97,7 +180,7 @@ ruff check .
 pytest -q
 ```
 
-Tests never call Gemini or download a model. `rag/llm.py` takes a fake client in tests and only needs `GEMINI_API_KEY` for the real API. The embedding tests use a small hashed bag-of-words model instead of MiniLM. Each Gemini call records tokens and seconds so I can report latency and cost per query later.
+Tests never call Gemini or download a model. `rag/llm.py` takes a fake client in tests and only needs `GEMINI_API_KEY` for the real API. The embedding tests use a small hashed bag-of-words model instead of MiniLM, and the reranker tests a word-overlap scorer. The API tests swap in the same fakes.
 
 ## Credits
 
@@ -105,6 +188,7 @@ Tests never call Gemini or download a model. `rag/llm.py` takes a fake client in
 - [explodinggradients/ragas](https://github.com/explodinggradients/ragas) (Apache-2.0) for evaluation ideas.
 - [sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) (Apache-2.0) for the embeddings.
 - [cross-encoder/ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) (Apache-2.0) for reranking.
+- Gemini 3.5 Flash-Lite through the [google-genai](https://github.com/googleapis/python-genai) SDK for the answers.
 - [Wikipedia](https://en.wikipedia.org/) articles on IShowSpeed, xQc, Kai Cenat, Logan Paul, Jake Paul and RiceGum (CC BY-SA 4.0) for the passages. Revisions are listed in `data/sources.json`.
 
 Built with AI coding assistance. The design decisions below are mine.
@@ -123,4 +207,8 @@ Built with AI coding assistance. The design decisions below are mine.
 - Why rerank 20 candidates and not 10 or 50? What does each extra candidate cost per query?
 - Why rerank one chunk per passage instead of every chunk? When would that lose an answer?
 - Is the extra latency from reranking worth the gain here? Where would you draw the line?
+- Why send 5 whole paragraphs to Gemini instead of the matching chunks, or 10 paragraphs?
+- Is "contains the expected phrase" a fair way to mark an answer? What does it get wrong in both directions?
+- All 3 "I don't know" answers were search misses. What would you change first: more sources, better retrieval, or the prompt?
+- Is a 1-2 s answer at $0.0003 fine for this app? What would you do if it had to be under 300 ms?
 -->
