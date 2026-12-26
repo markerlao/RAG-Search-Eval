@@ -214,7 +214,7 @@ class AnswerEvaluator:
         summary["price"] = {
             "usd_per_m_input": PRICE_PER_M_INPUT,
             "usd_per_m_output": PRICE_PER_M_OUTPUT,
-            "note": "gemini-2.5-flash paid tier list price, thinking tokens billed as output",
+            "note": "gemini-3.5-flash-lite paid tier list price, thinking tokens counted as output",
         }
         return summary
 

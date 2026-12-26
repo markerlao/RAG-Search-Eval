@@ -1,10 +1,11 @@
 import os
 import time
 
-DEFAULT_MODEL = "gemini-2.5-flash"
+# 2.5 flash got switched off for new keys (404 on 26 Dec), the error pointed here
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
-# USD per 1M tokens, gemini-2.5-flash paid tier list price checked 26 Dec 2026,
-# thinking tokens are billed as output
+# USD per 1M tokens, gemini-3.5-flash-lite paid tier list price checked 26 Dec 2026,
+# thinking tokens counted as output
 PRICE_PER_M_INPUT = 0.30
 PRICE_PER_M_OUTPUT = 2.50
 
@@ -41,9 +42,11 @@ class GeminiClient:
             try:
                 response = self.client.models.generate_content(model=self.model, contents=prompt)
                 break
-            except Exception:
+            except Exception as error:
                 attempt += 1
-                if attempt > self.retries:
+                # a 404 or a bad key won't fix itself, only rate limits and server errors are worth a wait
+                code = getattr(error, "code", None)
+                if attempt > self.retries or (code and 400 <= code < 500 and code != 429):
                     raise
                 # free tier throws 429 when we go too fast, waiting a bit longer each time helps
                 self.sleep(self.retry_wait * attempt)
