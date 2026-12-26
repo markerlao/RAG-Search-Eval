@@ -11,51 +11,51 @@
       }
     },
     "recall@3": {
-      "before": 0.8417,
-      "after": 0.95,
+      "before": 0.85,
+      "after": 0.9333,
       "delta": {
-        "mean": 0.1083,
-        "low": 0.0417,
-        "high": 0.175
+        "mean": 0.0833,
+        "low": 0.025,
+        "high": 0.15
       }
     },
     "recall@5": {
-      "before": 0.9083,
+      "before": 0.9167,
       "after": 0.9667,
       "delta": {
-        "mean": 0.0583,
+        "mean": 0.05,
         "low": 0.0083,
-        "high": 0.1167
+        "high": 0.1
       }
     },
     "recall@10": {
-      "before": 0.975,
-      "after": 0.9667,
+      "before": 0.9583,
+      "after": 0.9833,
       "delta": {
-        "mean": -0.0083,
-        "low": -0.0417,
-        "high": 0.0167
+        "mean": 0.025,
+        "low": 0.0,
+        "high": 0.0583
       }
     },
     "mrr@10": {
-      "before": 0.7607,
-      "after": 0.9246,
+      "before": 0.7627,
+      "after": 0.9256,
       "delta": {
-        "mean": 0.1639,
-        "low": 0.1079,
-        "high": 0.2252
+        "mean": 0.1629,
+        "low": 0.1089,
+        "high": 0.2195
       }
     }
   },
   "first_relevant_rank": {
-    "improved": 32,
-    "worse": 3,
-    "same": 85
+    "improved": 34,
+    "worse": 4,
+    "same": 82
   },
   "latency_ms": {
-    "before_median": 18.349,
-    "after_median": 468.221,
-    "added_median": 448.667
+    "before_median": 8.546,
+    "after_median": 542.671,
+    "added_median": 534.322
   },
   "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
   "candidates": 20,

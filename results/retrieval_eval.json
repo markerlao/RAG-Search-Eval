@@ -1,39 +1,39 @@
 {
   "questions": 120,
   "hand_labelled_questions": 0,
-  "relevance": "SQuAD source paragraph, plus any passage hand-labelled relevant",
+  "relevance": "source paragraph the question was written from, plus any passage hand-labelled relevant",
   "bootstrap_resamples": 2000,
   "recall": {
     "1": {
       "mean": 0.6583,
-      "low": 0.5667,
+      "low": 0.5748,
       "high": 0.7417
     },
     "3": {
-      "mean": 0.8417,
-      "low": 0.775,
-      "high": 0.9002
+      "mean": 0.85,
+      "low": 0.7833,
+      "high": 0.9083
     },
     "5": {
-      "mean": 0.9083,
-      "low": 0.85,
-      "high": 0.9583
+      "mean": 0.9167,
+      "low": 0.8667,
+      "high": 0.9667
     },
     "10": {
-      "mean": 0.975,
-      "low": 0.9417,
-      "high": 1.0
+      "mean": 0.9583,
+      "low": 0.9167,
+      "high": 0.9917
     }
   },
   "mrr@10": {
-    "mean": 0.7607,
-    "low": 0.6965,
-    "high": 0.8197
+    "mean": 0.7627,
+    "low": 0.6984,
+    "high": 0.821
   },
   "latency_ms": {
-    "median": 18.349,
-    "p95": 30.004,
-    "mean": 21.104
+    "median": 8.546,
+    "p95": 9.47,
+    "mean": 8.646
   },
-  "not_found_in_top_10": 3
+  "not_found_in_top_10": 5
 }
