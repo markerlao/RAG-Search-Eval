@@ -2,8 +2,8 @@
   "questions": 120,
   "metrics": {
     "recall@1": {
-      "before": 0.6583,
-      "after": 0.9,
+      "before": 0.6542,
+      "after": 0.8958,
       "delta": {
         "mean": 0.2417,
         "low": 0.1667,
@@ -11,8 +11,8 @@
       }
     },
     "recall@3": {
-      "before": 0.85,
-      "after": 0.9333,
+      "before": 0.8458,
+      "after": 0.9292,
       "delta": {
         "mean": 0.0833,
         "low": 0.025,
@@ -21,11 +21,11 @@
     },
     "recall@5": {
       "before": 0.9167,
-      "after": 0.9667,
+      "after": 0.9625,
       "delta": {
-        "mean": 0.05,
-        "low": 0.0083,
-        "high": 0.1
+        "mean": 0.0458,
+        "low": 0.0,
+        "high": 0.0917
       }
     },
     "recall@10": {
@@ -53,9 +53,9 @@
     "same": 82
   },
   "latency_ms": {
-    "before_median": 8.546,
-    "after_median": 542.671,
-    "added_median": 534.322
+    "before_median": 6.208,
+    "after_median": 464.517,
+    "added_median": 458.302
   },
   "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
   "candidates": 20,

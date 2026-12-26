@@ -1,17 +1,17 @@
 {
   "questions": 120,
-  "hand_labelled_questions": 0,
+  "hand_labelled_questions": 30,
   "relevance": "source paragraph the question was written from, plus any passage hand-labelled relevant",
   "bootstrap_resamples": 2000,
   "recall": {
     "1": {
-      "mean": 0.6583,
-      "low": 0.5748,
-      "high": 0.7417
+      "mean": 0.6542,
+      "low": 0.5667,
+      "high": 0.7375
     },
     "3": {
-      "mean": 0.85,
-      "low": 0.7833,
+      "mean": 0.8458,
+      "low": 0.7792,
       "high": 0.9083
     },
     "5": {
@@ -31,9 +31,9 @@
     "high": 0.821
   },
   "latency_ms": {
-    "median": 8.546,
-    "p95": 9.47,
-    "mean": 8.646
+    "median": 6.208,
+    "p95": 6.947,
+    "mean": 6.318
   },
   "not_found_in_top_10": 5
 }
