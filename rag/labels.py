@@ -12,7 +12,7 @@ COLUMNS = [
     "answers",
     "rank",
     "passage_id",
-    "is_squad_gold",
+    "is_gold",
     "relevant",
     "passage_text",
 ]
@@ -44,7 +44,7 @@ class LabelSheet:
                         "answers": answers,
                         "rank": rank,
                         "passage_id": pid,
-                        "is_squad_gold": gold,
+                        "is_gold": gold,
                         "relevant": "1" if gold else "",
                         "passage_text": self.passages_by_id[pid]["text"],
                     }
@@ -88,7 +88,7 @@ def main():
     count = sheet.write(questions, args.out, force=args.force)
 
     with open(args.out, encoding="utf-8", newline="") as f:
-        hits = sum(row["is_squad_gold"] == "1" for row in csv.DictReader(f))
+        hits = sum(row["is_gold"] == "1" for row in csv.DictReader(f))
     picked = len(sheet.pick_questions(questions))
     print(f"wrote {count} rows to {args.out}")
     print(f"gold passage in top {args.k}: {hits} of {picked} questions")

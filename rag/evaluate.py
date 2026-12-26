@@ -27,7 +27,7 @@ def load_hand_labels(path):
             if mark == "1":
                 relevant_by_question.setdefault(row["question_id"], set()).add(row["passage_id"])
             # gold rows come pre-filled, so only non-gold marks show a human looked
-            if row["is_squad_gold"] == "0" and mark in ("0", "1"):
+            if row["is_gold"] == "0" and mark in ("0", "1"):
                 labelled.add(row["question_id"])
     return relevant_by_question, len(labelled)
 
@@ -112,7 +112,10 @@ class Evaluator:
         return {
             "questions": len(rows),
             "hand_labelled_questions": labelled_questions,
-            "relevance": "SQuAD source paragraph, plus any passage hand-labelled relevant",
+            "relevance": (
+                "source paragraph the question was written from, "
+                "plus any passage hand-labelled relevant"
+            ),
             "bootstrap_resamples": N_RESAMPLES,
             "recall": recall,
             f"mrr@{self.mrr_k}": bootstrap_ci(reciprocal, seed=seed),

@@ -73,7 +73,7 @@ def test_load_hand_labels(tmp_path):
         writer.writeheader()
         for qid, pid, gold, relevant in marks:
             writer.writerow(
-                {"question_id": qid, "passage_id": pid, "is_squad_gold": gold, "relevant": relevant}
+                {"question_id": qid, "passage_id": pid, "is_gold": gold, "relevant": relevant}
             )
     assert load_hand_labels(path) == ({"q1": {"gold", "extra"}, "q2": {"gold2"}}, 1)
     assert load_hand_labels(tmp_path / "missing.csv") == ({}, 0)

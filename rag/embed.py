@@ -4,7 +4,7 @@ DEFAULT_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 
 def chunk_text(chunk):
-    # title in front because many squad paragraphs never repeat the article name
+    # title in front because many paragraphs never repeat the article name
     return f"{chunk['title']}. {chunk['text']}"
 
 
