@@ -73,18 +73,18 @@ Two limits. Only the best chunk of each passage gets rescored, so if the answer 
 
 `python -m rag.evaluate --rerank` runs both pipelines on the same 120 questions in one process, so the latency numbers come from the same machine. Since every question is answered twice, the comparison bootstraps the per-question differences (reranked minus plain) instead of comparing two separate intervals. An interval for the difference that stays above 0 means the gain isn't just a few lucky questions. It writes `results/reranked_eval.json`, `results/reranked_per_question.csv` and `results/rerank_compare.json`. The manual `eval` workflow now runs with `--rerank`.
 
-Results from the `eval` workflow (run 51885377972, Actions runner CPU), 120 questions, source paragraph as the only label (0 hand-labelled yet). The change column is the paired bootstrap described above.
+Results from the `eval` workflow (run 51897021312, Actions runner CPU), 120 questions. A passage counts as relevant if it's the source paragraph, or if I marked it relevant by hand. I labelled 30 questions, 5 per person. My rule: 1 if the passage alone gives the answer, about the right person, otherwise 0. One extra relevant passage turned up (q003: a second Kai Cenat paragraph also says he joined AMP). The change column is the paired bootstrap described above.
 
 | Metric | Vector search | + reranker | Change [95% interval] |
 |---|---|---|---|
-| recall@1 | 0.658 | 0.900 | +0.242 [+0.167, +0.325] |
-| recall@3 | 0.850 | 0.933 | +0.083 [+0.025, +0.150] |
-| recall@5 | 0.917 | 0.967 | +0.050 [+0.008, +0.100] |
+| recall@1 | 0.654 | 0.896 | +0.242 [+0.167, +0.325] |
+| recall@3 | 0.846 | 0.929 | +0.083 [+0.025, +0.150] |
+| recall@5 | 0.917 | 0.963 | +0.046 [+0.000, +0.092] |
 | recall@10 | 0.958 | 0.983 | +0.025 [+0.000, +0.058] |
 | MRR@10 | 0.763 | 0.926 | +0.163 [+0.109, +0.220] |
-| Median latency per query | 8.5 ms | 542.7 ms | +534.3 ms |
+| Median latency per query | 6.2 ms | 464.5 ms | +458.3 ms |
 
-The first relevant paragraph moved up for 34 questions, down for 4, and stayed put for 82. The right paragraph is now first for 108 of 120 questions, up from 79. Vector search misses the source paragraph in its top 10 for 5 questions, and with reranking that drops to 2. The cost is speed: scoring 20 pairs with the cross-encoder on CPU adds about half a second per query (p95 630 ms for the whole reranked search).
+The first relevant passage moved up for 34 questions, down for 4, and stayed put for 82. A relevant passage is now first for 108 of 120 questions, up from 79. Vector search has no relevant passage in its top 10 for 5 questions, and with reranking that drops to 2. The recall@5 interval now touches 0, so the gain at 5 is small next to the gains at 1 and in MRR, where reranking clearly helps. The cost is speed: scoring 20 pairs with the cross-encoder on CPU adds about half a second per query (p95 567 ms for the whole reranked search).
 
 One catch for later: the hand-label sheet was built from vector search's top 5. If the reranker lifts a passage that also answers the question from lower down, nobody labelled it, so it counts as a miss.
 
