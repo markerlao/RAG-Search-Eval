@@ -3,9 +3,21 @@ import time
 
 DEFAULT_MODEL = "gemini-2.5-flash"
 
+# USD per 1M tokens, gemini-2.5-flash paid tier list price checked 26 Dec 2026,
+# thinking tokens are billed as output
+PRICE_PER_M_INPUT = 0.30
+PRICE_PER_M_OUTPUT = 2.50
+
+
+def call_cost(call):
+    output = call["output_tokens"] + call["thinking_tokens"]
+    return (call["input_tokens"] * PRICE_PER_M_INPUT + output * PRICE_PER_M_OUTPUT) / 1e6
+
 
 class GeminiClient:
-    def __init__(self, model=DEFAULT_MODEL, client=None):
+    def __init__(
+        self, model=DEFAULT_MODEL, client=None, retries=3, retry_wait=20, sleep=time.sleep
+    ):
         if client is None:
             key = os.environ.get("GEMINI_API_KEY")
             if not key:
@@ -16,12 +28,25 @@ class GeminiClient:
             client = genai.Client(api_key=key)
         self.client = client
         self.model = model
+        self.retries = retries
+        self.retry_wait = retry_wait
+        self.sleep = sleep
         # one entry per call, needed later to report latency and cost per query
         self.calls = []
 
     def generate(self, prompt):
-        start = time.perf_counter()
-        response = self.client.models.generate_content(model=self.model, contents=prompt)
+        attempt = 0
+        while True:
+            start = time.perf_counter()
+            try:
+                response = self.client.models.generate_content(model=self.model, contents=prompt)
+                break
+            except Exception:
+                attempt += 1
+                if attempt > self.retries:
+                    raise
+                # free tier throws 429 when we go too fast, waiting a bit longer each time helps
+                self.sleep(self.retry_wait * attempt)
         seconds = time.perf_counter() - start
 
         usage = response.usage_metadata
@@ -29,6 +54,7 @@ class GeminiClient:
             {
                 "input_tokens": getattr(usage, "prompt_token_count", None) or 0,
                 "output_tokens": getattr(usage, "candidates_token_count", None) or 0,
+                "thinking_tokens": getattr(usage, "thoughts_token_count", None) or 0,
                 "seconds": seconds,
             }
         )
