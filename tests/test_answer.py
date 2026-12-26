@@ -12,6 +12,7 @@ from rag.answer import (
     contains_answer,
     is_refusal,
     parse_citations,
+    rescore,
     write_answer_results,
 )
 from rag.llm import GeminiClient
@@ -69,6 +70,8 @@ def test_contains_answer():
     # whole words only
     assert not contains_answer("for example", ["AMP"])
     assert contains_answer("He's in AMP [2]", ["AMP"])
+    assert contains_answer("21 Savage's appearance [1]", ["21 Savage"])
+    assert contains_answer("21 Savage’s appearance", ["21 Savage"])
 
 
 @pytest.mark.parametrize(
@@ -148,6 +151,12 @@ def test_evaluator(tmp_path, monkeypatch):
 
     write_answer_results(rows, summary, tmp_path)
     assert json.loads((tmp_path / "answer_eval.json").read_text()) == summary
+
+    # rescoring the saved files with no api calls gives the same summary back
+    assert rescore(tmp_path, QUESTIONS) == summary
+    # and picks up a changed gold answer
+    changed = [QUESTIONS[0], dict(QUESTIONS[1], answers=[{"text": "Warner Records"}])]
+    assert rescore(tmp_path, changed)["contains_answer"]["mean"] == 1.0
     with open(tmp_path / "answer_per_question.csv", newline="") as f:
         assert [row["question_id"] for row in csv.DictReader(f)] == ["q1", "q2"]
 

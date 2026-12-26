@@ -49,7 +49,9 @@ def parse_citations(text, n):
 
 
 def normalise(text):
-    text = re.sub(r"[^\w\s]", "", text.lower())
+    # drop possessives first, "21 Savage's" was turning into "21 savages" and missing the answer
+    text = re.sub(r"['’]s\b", "", text.lower())
+    text = re.sub(r"[^\w\s]", "", text)
     return " ".join(text.split())
 
 
@@ -182,41 +184,41 @@ class AnswerEvaluator:
         return rows
 
     def summarise(self, rows):
-        summary = {
-            "questions": len(rows),
-            "model": self.answerer.llm.model,
-            "k": self.answerer.k,
-        }
-        summary["failed_calls"] = sum(row["error"] for row in rows)
-        # failed calls count as wrong above, but they'd drag the timings to 0, so leave them out
-        ok_rows = [row for row in rows if not row["error"]] or rows
-        for name in ("contains_answer", "cited_relevant", "refused"):
-            summary[name] = bootstrap_ci([row[name] for row in rows])
+        return summarise_rows(rows, self.answerer.llm.model, self.answerer.k)
 
-        summary["latency_ms"] = {}
-        for name in ("retrieval", "llm", "total"):
-            values = [row[f"{name}_ms"] for row in ok_rows]
-            summary["latency_ms"][name] = {
-                "median": round(float(np.median(values)), 3),
-                "p95": round(float(np.percentile(values, 95)), 3),
-            }
 
-        summary["tokens_per_question"] = {}
-        for name in ("input", "output", "thinking"):
-            mean = np.mean([row[f"{name}_tokens"] for row in ok_rows])
-            summary["tokens_per_question"][name] = round(float(mean), 1)
+def summarise_rows(rows, model, k):
+    summary = {"questions": len(rows), "model": model, "k": k}
+    summary["failed_calls"] = sum(row["error"] for row in rows)
+    # failed calls count as wrong above, but they'd drag the timings to 0, so leave them out
+    ok_rows = [row for row in rows if not row["error"]] or rows
+    for name in ("contains_answer", "cited_relevant", "refused"):
+        summary[name] = bootstrap_ci([row[name] for row in rows])
 
-        costs = [row["cost_usd"] for row in ok_rows]
-        summary["cost_usd"] = {
-            "per_query_mean": round(float(np.mean(costs)), 8),
-            "total": round(float(np.sum(costs)), 6),
+    summary["latency_ms"] = {}
+    for name in ("retrieval", "llm", "total"):
+        values = [row[f"{name}_ms"] for row in ok_rows]
+        summary["latency_ms"][name] = {
+            "median": round(float(np.median(values)), 3),
+            "p95": round(float(np.percentile(values, 95)), 3),
         }
-        summary["price"] = {
-            "usd_per_m_input": PRICE_PER_M_INPUT,
-            "usd_per_m_output": PRICE_PER_M_OUTPUT,
-            "note": "gemini-3.5-flash-lite paid tier list price, thinking tokens counted as output",
-        }
-        return summary
+
+    summary["tokens_per_question"] = {}
+    for name in ("input", "output", "thinking"):
+        mean = np.mean([row[f"{name}_tokens"] for row in ok_rows])
+        summary["tokens_per_question"][name] = round(float(mean), 1)
+
+    costs = [row["cost_usd"] for row in ok_rows]
+    summary["cost_usd"] = {
+        "per_query_mean": round(float(np.mean(costs)), 8),
+        "total": round(float(np.sum(costs)), 6),
+    }
+    summary["price"] = {
+        "usd_per_m_input": PRICE_PER_M_INPUT,
+        "usd_per_m_output": PRICE_PER_M_OUTPUT,
+        "note": "gemini-3.5-flash-lite paid tier list price, thinking tokens counted as output",
+    }
+    return summary
 
 
 def write_answer_results(rows, summary, out_dir):
@@ -229,6 +231,32 @@ def write_answer_results(rows, summary, out_dir):
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows)
+
+
+INT_COLUMNS = ("contains_answer", "cited_relevant", "refused", "error", "n_cited")
+
+
+def rescore(out_dir, questions):
+    # re-marks the saved answers without calling the api again, for when the scoring changes
+    out_dir = Path(out_dir)
+    old = json.loads((out_dir / "answer_eval.json").read_text(encoding="utf-8"))
+    with open(out_dir / "answer_per_question.csv", encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+
+    gold_by_id = {q["id"]: [a["text"] for a in q["answers"]] for q in questions}
+    for row in rows:
+        for name in INT_COLUMNS:
+            row[name] = int(row[name])
+        for name in ("retrieval_ms", "llm_ms", "total_ms", "cost_usd"):
+            row[name] = float(row[name])
+        for name in ("input_tokens", "output_tokens", "thinking_tokens"):
+            row[name] = int(row[name])
+        row["contains_answer"] = int(contains_answer(row["answer"], gold_by_id[row["question_id"]]))
+        row["refused"] = int(is_refusal(row["answer"]))
+
+    summary = summarise_rows(rows, old["model"], old["k"])
+    write_answer_results(rows, summary, out_dir)
+    return summary
 
 
 def load_retriever(index_dir="index", rerank=True, candidates=20):
@@ -280,6 +308,11 @@ def run_eval(args):
     print(json.dumps(summary, indent=2))
 
 
+def run_rescore(args):
+    summary = rescore(args.out, read_jsonl("data/questions.jsonl"))
+    print(json.dumps(summary, indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(required=True)
@@ -297,6 +330,10 @@ def main():
     evaluate.add_argument("--no-rerank", action="store_true")
     evaluate.add_argument("--out", default="results")
     evaluate.set_defaults(run=run_eval)
+
+    again = commands.add_parser("rescore")
+    again.add_argument("--out", default="results")
+    again.set_defaults(run=run_rescore)
 
     args = parser.parse_args()
     args.run(args)

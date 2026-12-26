@@ -4,9 +4,9 @@
   "k": 5,
   "failed_calls": 0,
   "contains_answer": {
-    "mean": 0.9583,
-    "low": 0.9167,
-    "high": 0.9917
+    "mean": 0.975,
+    "low": 0.9417,
+    "high": 1.0
   },
   "cited_relevant": {
     "mean": 0.9667,
