@@ -2,9 +2,9 @@
   "model": "sentence-transformers/all-MiniLM-L6-v2",
   "max_words": 120,
   "overlap": 30,
-  "passages": 1204,
-  "chunks": 1823,
+  "passages": 234,
+  "chunks": 286,
   "dim": 384,
-  "truncated": 3,
-  "embed_seconds": 51.49
+  "truncated": 0,
+  "embed_seconds": 6.78
 }
