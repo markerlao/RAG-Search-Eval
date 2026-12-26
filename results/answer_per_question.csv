@@ -1,0 +1,121 @@
+question_id,title,contains_answer,cited_relevant,refused,error,n_cited,retrieval_ms,llm_ms,total_ms,input_tokens,output_tokens,thinking_tokens,cost_usd,answer
+q001,IShowSpeed,1,1,0,0,1,414.785,2505.026,2919.81,550,10,0,0.00019,IShowSpeed signed with Warner Records [1].
+q002,XQc,1,1,0,0,1,364.524,517.181,881.705,451,19,0,0.00018279999999999997,"xQc was born on November 12, 1995 [1]."
+q003,Kai Cenat,1,1,0,0,1,426.924,861.825,1288.749,695,14,0,0.0002435,Kai Cenat is a member of the streamer collective AMP [1].
+q004,Logan Paul,1,1,0,0,1,397.109,592.477,989.587,1107,13,0,0.00036459999999999997,Logan Paul co-founded the snack brand Lunchly [1].
+q005,Jake Paul,1,1,0,0,1,357.788,451.237,809.025,785,25,0,0.000298,Jake Paul's first role in a feature film was the 2016 film *Dance Camp* [1].
+q006,RiceGum,1,1,0,0,1,323.862,543.013,866.875,558,13,0,0.0001999,RiceGum's real name is Bryan Quang Le [1].
+q007,IShowSpeed,1,1,0,0,1,390.714,3101.233,3491.947,658,33,0,0.0002799,Speed's great-grandfather who served as the first African-American fire chief of the Detroit Fire Department in 1988 was Harold Watkins [1].
+q008,XQc,1,1,0,0,1,384.577,717.144,1101.721,556,26,0,0.0002318,xQc represented Team Canada in the Overwatch World Cup from 2017 to 2019 [3].
+q009,Kai Cenat,1,1,0,0,1,344.393,10264.428,10608.821,609,14,0,0.00021769999999999998,"Kai Cenat was born in Brooklyn, New York City [1]."
+q010,Logan Paul,1,1,0,0,2,407.23,4130.334,4537.564,840,38,0,0.000347,"Logan Paul's first YouTube channel was called TheOfficialLoganPaul, though he also created videos for a channel called Zoosh when he was 10 years old [1][2]."
+q011,Jake Paul,1,1,0,0,1,327.352,23597.973,23925.325,627,11,0,0.00021559999999999998,"Jake Paul was born in Cleveland, Ohio [1]."
+q012,RiceGum,1,1,0,0,1,381.42,630.654,1012.074,467,19,0,0.0001876,"RiceGum dropped out of the University of Nevada, Las Vegas (UNLV) [1]."
+q013,IShowSpeed,1,1,0,0,1,375.659,487.154,862.813,668,11,0,0.0002279,IShowSpeed attended Purcell Marian High School [1].
+q014,XQc,1,1,0,0,1,379.917,690.498,1070.415,489,20,0,0.00019669999999999998,"The QC in xQc stands for Quebec, which is his home province in Canada [1]."
+q015,Kai Cenat,1,1,0,0,1,408.287,567.118,975.406,805,18,0,0.0002865,Kai Cenat dropped out of the State University of New York at Morrisville [1].
+q016,Logan Paul,1,1,0,0,1,363.114,515.074,878.188,738,10,0,0.0002464,Logan Paul attended Westlake High School [1].
+q017,Jake Paul,1,1,0,0,1,407.232,399.754,806.986,811,20,0,0.0002933,The TV station whose report about neighbor complaints was the final straw for Disney was KTLA [2].
+q018,RiceGum,1,1,0,0,1,404.947,2715.818,3120.765,386,19,0,0.0001633,RiceGum first gained attention online by live-streaming *Call of Duty* gameplay [1].
+q019,IShowSpeed,1,1,0,0,1,445.216,3953.028,4398.244,701,20,0,0.00026029999999999993,IShowSpeed reached 1 million subscribers on YouTube in June 2021 [4].
+q020,XQc,1,1,0,0,1,370.587,1989.08,2359.668,611,18,0,0.0002283,Denial Esports picked up xQc in October 2016 [1].
+q021,Kai Cenat,1,1,0,0,1,421.804,1844.792,2266.596,765,22,0,0.0002845,"Kai Cenat uploaded his first YouTube video on January 13, 2018 [1]."
+q022,Logan Paul,1,1,0,0,1,375.06,527.739,902.799,779,17,0,0.0002762,Logan Paul attended Ohio University before dropping out in 2014 [1].
+q023,Jake Paul,1,1,0,0,1,407.695,2285.675,2693.37,762,17,0,0.00027110000000000003,Jake Paul launched his media company TeamDom with $1 million in funding [1].
+q024,RiceGum,0,0,1,0,0,365.981,3122.299,3488.281,879,5,0,0.0002762,I don't know
+q025,IShowSpeed,1,1,0,0,1,419.149,454.358,873.508,904,23,0,0.00032869999999999997,"IShowSpeed was unbanned from Twitch on October 10, 2023 [5]."
+q026,XQc,1,1,0,0,1,435.441,607.55,1042.99,554,19,0,0.0002137,South Korea defeated Team Canada in the 2017 Overwatch World Cup finals [1].
+q027,Kai Cenat,0,1,0,0,1,438.123,1606.965,2045.088,665,26,0,0.0002645,21 Savage's appearance gave Kai Cenat his highest viewership at the time in November 2022 [1].
+q028,Logan Paul,1,1,0,0,1,410.527,705.599,1116.127,1043,29,0,0.0003854,"Logan Paul refers to his following as the ""Logang,"" which is a combination of the names ""Logan"" and ""gang"" [4]."
+q029,Jake Paul,1,1,0,0,1,430.018,433.482,863.5,814,28,0,0.0003142,"The single ""It's Everyday Bro"" debuted and peaked at number 91 on the Billboard Hot 100 [1]."
+q030,RiceGum,1,1,0,0,1,354.28,1131.882,1486.162,618,19,0,0.0002329,"Alissa Violet sang with RiceGum on ""It's Every Night Sis"" [1]."
+q031,IShowSpeed,1,1,0,0,1,417.437,3698.053,4115.49,692,24,0,0.0002676,"IShowSpeed's ""EARLY STREAM!"" attained a 10/10 rating on IMDb [1]."
+q032,XQc,1,1,0,0,1,406.96,1870.364,2277.325,808,23,0,0.00029989999999999997,"xQc played his first Overwatch League match on January 10, 2018 [1]."
+q033,Kai Cenat,1,1,0,0,1,525.27,1137.955,1663.225,841,21,0,0.00030479999999999993,"NLE Choppa featured with Kai Cenat on ""Bustdown Rollie Avalanche"" [1]."
+q034,Logan Paul,1,1,0,0,1,447.358,651.097,1098.455,704,29,0,0.0002837,Forbes estimated that Logan Paul earned at least $12.5m (£9.3m) in 2017 [1].
+q035,Jake Paul,1,1,0,0,1,430.122,649.106,1079.228,808,21,0,0.00029489999999999996,"The American rapper Gucci Mane is featured on the remix of ""It's Everyday Bro"" [1]."
+q036,RiceGum,1,1,0,0,1,380.148,715.689,1095.836,521,16,0,0.00019629999999999997,RiceGum reached number 25 on the Billboard Emerging Artists chart [1].
+q037,IShowSpeed,1,1,0,0,1,535.672,3306.191,3841.863,674,28,0,0.0002722,"Sara Dadafshar, a producer for Valorant, permanently banned IShowSpeed from the game and all other Riot Games titles [1]."
+q038,XQc,1,1,0,0,1,436.069,4322.878,4758.947,589,17,0,0.0002192,Lengyel joined the Overwatch Contenders teams GOATS and Gladiators Legion [1].
+q039,Kai Cenat,1,1,0,0,1,529.331,449.813,979.144,775,17,0,0.000275,Kai Cenat signed with the United Talent Agency for representation in all areas [1].
+q040,Logan Paul,1,1,0,0,1,427.996,4376.794,4804.79,978,19,0,0.0003409,"The Flat Earth International Conference that Logan Paul spoke at took place in Denver, Colorado [1]."
+q041,Jake Paul,1,1,0,0,1,388.11,547.329,935.44,651,40,0,0.00029529999999999997,"Jake Paul released the track ""I'm Single"" on March 1, 2019, which focused on his feelings about being single and his breakup with Erika Costell [1]."
+q042,RiceGum,1,1,0,0,1,448.924,571.017,1019.942,846,25,0,0.00031629999999999994,"RiceGum made the diss track ""Frick da Police"" in response to iDubbbz's video [1]."
+q043,IShowSpeed,0,0,1,0,0,445.738,534.143,979.881,1107,5,0,0.0003446,I don't know
+q044,XQc,1,1,0,0,1,401.163,683.066,1084.229,613,25,0,0.0002464,"In February 2019, xQc joined the esports organization Sentinels as a content creator [1]."
+q045,Kai Cenat,1,1,0,0,1,427.464,455.658,883.122,720,25,0,0.0002785,The livestreamed show on Rumble by Kai Cenat and IShowSpeed was titled the Kai 'N Speed Show [1].
+q046,Logan Paul,1,1,0,0,1,439.571,439.301,878.873,1261,15,0,0.0004158,Logan Paul's NFT-based game was called CryptoZoo [1].
+q047,Jake Paul,1,1,0,0,1,318.05,693.43,1011.48,597,17,0,0.0002216,Jake Paul started an organization named Boxing Bullies to help youth combat bullying [1].
+q048,RiceGum,1,1,0,0,1,433.856,697.441,1131.298,692,15,0,0.0002451,RiceGum was featured in a Super Bowl commercial for Monster headphones [1].
+q049,IShowSpeed,1,1,0,0,1,435.527,573.991,1009.518,788,26,0,0.00030139999999999995,IShowSpeed hit referee Mark Clattenburg with his shirt during the 2022 Sidemen Charity Match [1].
+q050,XQc,1,1,0,0,1,392.34,1175.684,1568.024,954,24,0,0.0003462,"In December 2019, XQc accumulated nearly eight million hours of watch time on Twitch [1]."
+q051,Kai Cenat,0,1,0,0,1,439.876,871.986,1311.862,714,29,0,0.0002867,Nicki Minaj's appearance on Kai Cenat's stream broke his previous peak viewership record in December 2023 [1].
+q052,Logan Paul,1,1,0,0,1,390.522,766.56,1157.083,745,23,0,0.000281,"Logan Paul's song ""Help Me Help You"" features the boy band Why Don't We [1]."
+q053,Jake Paul,1,1,0,0,1,268.57,464.756,733.326,615,13,0,0.000217,Joey Levy co-founded Betr with Jake Paul [1].
+q054,RiceGum,1,1,0,0,1,395.429,519.804,915.233,615,16,0,0.0002245,RiceGum announced his retirement from streaming when his contract with Rumble ended [1].
+q055,IShowSpeed,1,1,0,0,1,370.847,398.834,769.681,686,12,0,0.00023579999999999999,IShowSpeed first met Cristiano Ronaldo in Lisbon [1].
+q056,XQc,1,1,0,0,1,429.358,638.402,1067.759,801,21,0,0.00029279999999999996,Chess grandmaster Hikaru Nakamura mentored xQc starting in April 2020 [1].
+q057,Kai Cenat,1,1,0,0,1,426.072,511.738,937.81,847,17,0,0.0002966,The first shoe brand to sign Kai Cenat as a streamer was Nike [1].
+q058,Logan Paul,1,1,0,0,1,384.635,625.552,1010.187,541,20,0,0.00021229999999999998,"Jake Paul made the diss track ""Logang Sucks"" directed at his brother Logan [1]."
+q059,Jake Paul,1,1,0,0,1,372.699,873.533,1246.232,778,14,0,0.00026839999999999996,Walmart partnered with Jake Paul on his W personal care brand [1].
+q060,RiceGum,1,1,0,0,1,336.546,594.916,931.462,680,22,0,0.000259,"RiceGum uploaded his video in Hong Kong on June 12, 2018 [1]."
+q061,IShowSpeed,1,1,0,0,1,333.902,1086.908,1420.809,588,14,0,0.00021140000000000002,Speed slide tackled former Brazilian soccer player Kaká in Qatar [1].
+q062,XQc,1,1,0,0,1,390.681,1964.367,2355.048,593,41,0,0.0002804,"In June 2021, xQc moved back to Canada after experiencing multiple instances of swatting, which caused him to fear for his safety and worry about his well-being [1]."
+q063,Kai Cenat,1,1,0,0,1,432.367,822.593,1254.96,760,22,0,0.000283,"The charity soccer match between AMP and Beta Squad was held at Selhurst Park in London, England [1]."
+q064,Logan Paul,1,1,0,0,1,383.145,595.138,978.283,1306,24,0,0.00045180000000000003,"The American alternative hip hop group Flobots sued Logan Paul over ""No Handlebars"" for copyright infringement [1]."
+q065,Jake Paul,1,1,0,0,2,375.47,349.973,725.442,661,20,0,0.00024829999999999996,Jake Paul's opponent in his professional boxing debut was AnEsonGib [4][5].
+q066,RiceGum,1,1,0,0,2,385.742,415.365,801.108,686,29,0,0.00027829999999999993,"RiceGum got in trouble for promoting MysteryBrand, a website that offers digital ""mystery boxes"" of pre-selected items [1][2]."
+q067,IShowSpeed,1,1,0,0,1,378.251,796.692,1174.943,658,21,0,0.0002499,"IShowSpeed attended the Cooper's Hill Cheese-Rolling and Wake in Gloucestershire, England [1]."
+q068,XQc,1,1,0,0,1,431.361,444.87,876.231,681,23,0,0.00026179999999999997,The Twitch leak revealed that xQc had earned over $8 million since 2019 [1].
+q069,Kai Cenat,1,0,0,0,1,431.903,882.585,1314.487,791,12,0,0.00026729999999999994,Kai Cenat is building a school in Nigeria [1].
+q070,Logan Paul,1,1,0,0,1,387.514,848.353,1235.867,1079,19,0,0.00037119999999999997,Peyton List starred opposite Logan Paul in the YouTube Red movie The Thinning [1].
+q071,Jake Paul,1,1,0,0,1,443.766,3872.727,4316.493,741,19,0,0.00026979999999999994,"Jake Paul fought Ben Askren at the Mercedes-Benz Stadium in Atlanta, Georgia [1]."
+q072,RiceGum,1,1,0,0,1,396.512,2253.179,2649.691,543,25,0,0.0002254,The charity crypto token RiceGum and members of FaZe Clan promoted was called Save the Kids (KIDS) [1].
+q073,IShowSpeed,1,1,0,0,1,440.13,633.334,1073.464,617,14,0,0.00022009999999999998,"Speed jumped over two speeding supercars in Miami, Florida [1]."
+q074,XQc,1,1,0,0,1,382.847,797.176,1180.023,948,26,0,0.0003494,"During the r/place social experiment, xQc peaked at over 293,000 viewers [1]."
+q075,Kai Cenat,1,1,0,0,1,439.369,870.35,1309.719,742,18,0,0.0002676,"Streamer University was hosted at the University of Akron campus in Akron, Ohio [2]."
+q076,Logan Paul,1,1,0,0,1,394.108,363.013,757.121,965,21,0,0.000342,Logan Paul was made the ambassador for Dwayne Johnson's upcoming *Baywatch* feature film [1].
+q077,Jake Paul,1,1,0,0,1,387.085,538.717,925.803,633,24,0,0.0002499,"Jake Paul offered Tyron Woodley a rematch if he tattooed ""I love Jake Paul"" on his body [1]."
+q078,IShowSpeed,1,1,0,0,1,443.016,774.893,1217.909,1023,38,0,0.00040189999999999996,"Noah Lyles, the 2024 Summer Olympics men's 100 meters gold medalist, beat IShowSpeed in a 50-meter race [1]."
+q079,XQc,1,1,0,0,1,317.352,627.005,944.357,647,22,0,0.0002491,XQc could earn approximately $30 million in performance-based bonuses from his Kick contract [1].
+q080,Kai Cenat,1,1,0,0,1,563.297,624.273,1187.571,919,16,0,0.0003157,"Kai Cenat's clothing brand is called ""Vivet"" [1]."
+q081,Logan Paul,1,1,0,0,1,385.555,599.26,984.815,1075,20,0,0.0003725,"Logan Paul competed on *The Masked Singer* dressed as ""Grandpa Monster"" [1]."
+q082,Jake Paul,1,1,0,0,1,367.295,1883.158,2250.453,621,27,0,0.0002538,"Jake Paul was awarded the ESPN Ringside Award for ""Knockout of the Year"" for his victory over Woodley [1]."
+q083,IShowSpeed,1,1,0,0,1,370.231,1197.993,1568.224,574,24,0,0.00023219999999999998,"Speed was made honorary mayor of Lima for an hour by the city's mayor, Rafael López Aliaga [1]."
+q084,XQc,1,1,0,0,2,368.562,2910.38,3278.942,702,33,0,0.0002931,"xQc was the most-watched streamer on Twitch for three consecutive years, from 2020 to 2022 [1][4]."
+q085,Kai Cenat,1,1,0,0,1,453.812,3129.587,3583.398,816,21,0,0.00029729999999999996,Amazon signed Kai Cenat to a multi-platform deal in December 2026 [1].
+q086,Logan Paul,1,1,0,0,1,391.529,3134.374,3525.904,604,45,0,0.0002937,"The first Logan Paul vs. KSI fight ended as a majority draw, with two judges scoring it even at 57–57 and a third judge scoring 58–57 in favor of KSI [2]."
+q087,Jake Paul,1,1,0,0,1,368.488,569.207,937.695,622,21,0,0.00023909999999999998,"The Desert Diamond Arena in Glendale, Arizona, hosted the bout between Jake Paul and Anderson Silva [1]."
+q088,IShowSpeed,1,1,0,0,1,370.645,614.131,984.776,627,15,0,0.00022559999999999998,Baka Prase gifted IShowSpeed a Rolex in Serbia [1].
+q089,XQc,1,1,0,0,1,382.848,3409.949,3792.798,503,17,0,0.0001934,XQc accompanied online streamer Adin Ross to a meeting with Donald Trump [1].
+q090,Kai Cenat,1,1,0,0,1,424.828,1083.723,1508.551,967,21,0,0.0003426,"Oxford University Press named ""rizz"" its word of the year for 2023 [1]."
+q091,Logan Paul,1,1,0,0,2,368.791,797.402,1166.192,791,15,0,0.00027479999999999996,KSI won the rematch against Logan Paul via split decision [1][5].
+q092,Jake Paul,1,1,0,0,2,385.815,3904.841,4290.656,824,17,0,0.0002897,Tommy Fury handed Jake Paul his first boxing loss in Saudi Arabia [1][2].
+q093,IShowSpeed,1,1,0,0,1,517.018,3535.966,4052.983,644,15,0,0.0002307,"The ""Speed Does America"" tour visited 25 states [1]."
+q094,Logan Paul,1,1,0,0,1,428.868,4190.828,4619.696,961,17,0,0.0003308,"Logan Paul fought Floyd Mayweather at Hard Rock Stadium in Miami Gardens, Florida [1]."
+q095,Jake Paul,1,1,0,0,1,374.188,569.084,943.272,770,24,0,0.000291,"Going into his fight with Jake Paul, Andre August's record was 10–1–1 [1]."
+q096,IShowSpeed,1,1,0,0,1,399.96,4604.704,5004.664,651,12,0,0.00022529999999999997,Speed Goes Pro was produced by OBB Pictures [1].
+q097,Logan Paul,1,1,0,0,1,442.701,3954.511,4397.212,811,17,0,0.00028579999999999995,Logan Paul landed 28 punches out of 217 thrown [1].
+q098,Jake Paul,1,1,0,0,1,379.534,6993.684,7373.217,653,15,0,0.0002334,"Jake Paul fought Ryan Bourland in San Juan, Puerto Rico [1]."
+q099,IShowSpeed,1,1,0,0,1,366.013,680.556,1046.569,681,16,0,0.0002443,"During his Africa tour, IShowSpeed was granted citizenship by Ghana [1]."
+q100,Logan Paul,1,1,0,0,1,439.176,3603.658,4042.833,718,16,0,0.00025540000000000003,Dillon Danis was disqualified in the sixth round against Logan Paul [1].
+q101,Jake Paul,1,1,0,0,1,330.287,3720.948,4051.235,717,15,0,0.0002526,Jake Paul defeated Mike Perry by technical knockout in the sixth round [1].
+q102,IShowSpeed,1,1,0,0,1,487.518,533.877,1021.395,524,14,0,0.00019219999999999998,The IShowSpeed anime is being written by Matt Owens [1].
+q103,Logan Paul,1,1,0,0,1,450.537,624.231,1074.769,1316,18,0,0.0004398,Logan Paul used brass knuckles to defeat Rey Mysterio for the United States Championship [1].
+q104,Jake Paul,1,1,0,0,1,439.38,4291.74,4731.12,695,22,0,0.0002635,"The Jake Paul vs. Mike Tyson fight took place at AT&T Stadium in Arlington, Texas [1]."
+q105,IShowSpeed,1,1,0,0,1,455.113,3597.017,4052.13,549,29,0,0.0002372,The documentary that IShowSpeed is serving as an executive producer on alongside Barack and Michelle Obama is called *The Eyes of Ghana* [1].
+q106,Logan Paul,0,0,1,0,0,449.113,7685.565,8134.678,1479,5,0,0.0004562,I don't know
+q107,Jake Paul,1,1,0,0,1,378.479,3318.862,3697.342,668,15,0,0.0002379,"Jake Paul fought Julio César Chávez Jr. in Anaheim, CA [1]."
+q108,IShowSpeed,1,1,0,0,1,424.463,793.417,1217.879,653,33,0,0.0002784,"IShowSpeed's very first single was ""Dooty Booty"", which was released on his YouTube channel in August 2021 [1]."
+q109,Logan Paul,1,1,0,0,1,452.588,3700.16,4152.748,1412,17,0,0.00046609999999999995,Logan Paul handed the brass knuckles to Paul Heyman after striking CM Punk [1].
+q110,Jake Paul,1,1,0,0,1,383.547,2479.683,2863.231,905,21,0,0.000324,Jake Paul weighed around 53 pounds less than Anthony Joshua in their respective most recent fights [1].
+q111,IShowSpeed,1,1,0,0,1,533.041,4063.821,4596.862,562,27,0,0.0002361,American rapper Ski Mask the Slump God joined Speed on stage at the 2023 Rolling Loud festival in Portugal [1].
+q112,Logan Paul,1,1,0,0,1,379.114,648.165,1027.278,665,11,0,0.000227,"Logan Paul moved to Dorado, Puerto Rico [1]."
+q113,Jake Paul,1,1,0,0,1,374.964,3901.466,4276.43,586,17,0,0.0002183,Dubai hosted the bout between Jake Paul and Cédric Doumbé [1].
+q114,IShowSpeed,1,1,0,0,1,399.287,2434.236,2833.524,1238,13,0,0.00040389999999999995,Randy Orton put Speed through a table at WrestleMania XL [1].
+q115,Logan Paul,1,1,0,0,1,452.27,514.114,966.384,691,16,0,0.0002473,"Logan Paul and Nina Agdal got married in Lake Como, Italy [1]."
+q116,Jake Paul,1,1,0,0,2,400.498,511.322,911.819,505,25,0,0.000214,The first boxer signed to Most Valuable Promotions was Puerto Rican boxer and seven-division world champion Amanda Serrano [1][2].
+q117,Jake Paul,1,1,0,0,1,440.401,3109.06,3549.461,810,20,0,0.000293,"Jake Paul settled the SEC crypto charges for over $400,000 [1]."
+q118,Jake Paul,1,1,0,0,1,402.402,860.196,1262.598,631,27,0,0.00025679999999999995,It cost $50 to watch Jake Paul and Tana Mongeau's wedding on pay-per-view [1].
+q119,Jake Paul,1,1,0,0,1,402.103,370.07,772.174,595,16,0,0.0002185,Jake Paul is engaged to Dutch speed skater Jutta Leerdam [1].
+q120,Jake Paul,1,1,0,0,1,365.122,500.405,865.527,404,11,0,0.00014869999999999998,Jake Paul renamed his Georgia estate Paul Reserve [1].
