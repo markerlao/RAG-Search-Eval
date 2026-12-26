@@ -1,0 +1,45 @@
+name: answer-eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Gemini model
+        default: gemini-2.5-flash
+      limit:
+        description: number of questions, 0 means all
+        default: "0"
+      pause:
+        description: seconds between questions, free tier is ~10 requests a minute
+        default: "7"
+
+permissions:
+  contents: write
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # CPU wheel, otherwise pip pulls ~2GB of CUDA libs we never use
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      # inputs go through env so nothing typed in the form gets run by the shell
+      - run: python -m rag.answer eval --model "$MODEL" --limit "$LIMIT" --pause "$PAUSE"
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODEL: ${{ inputs.model }}
+          LIMIT: ${{ inputs.limit }}
+          PAUSE: ${{ inputs.pause }}
+      - name: commit the results
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add results/answer_eval.json results/answer_per_question.csv
+            git commit -m "run answer eval"
+            git push
+          fi
