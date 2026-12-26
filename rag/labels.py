@@ -26,9 +26,18 @@ class LabelSheet:
         self.k = k
 
     def pick_questions(self, questions):
-        # questions are already round robin over articles, so even steps spread out
-        step = max(1, len(questions) // self.n_questions)
-        return questions[::step][: self.n_questions]
+        # take one per article in turn, otherwise every 4th question skips the short articles
+        by_title = {}
+        for question in questions:
+            by_title.setdefault(question["title"], []).append(question)
+        picked = []
+        depth = 0
+        while len(picked) < self.n_questions and depth < len(questions):
+            for rows in by_title.values():
+                if depth < len(rows) and len(picked) < self.n_questions:
+                    picked.append(rows[depth])
+            depth += 1
+        return picked
 
     def rows(self, questions):
         rows = []

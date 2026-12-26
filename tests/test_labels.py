@@ -14,6 +14,7 @@ QUESTION = {
     "id": "q1",
     "question": "What erupts?",
     "passage_id": "p0",
+    "title": "Volcano",
     "answers": [{"text": text} for text in ["Lava", "crater", "Lava"]],
 }
 
@@ -23,9 +24,16 @@ def sheet(passages):
     return LabelSheet(FakeRetriever(), {p["id"]: p for p in passages}, n_questions=3, k=2)
 
 
-def test_pick_questions(sheet):
-    assert sheet.pick_questions(list(range(10))) == [0, 3, 6]
-    assert sheet.pick_questions([0, 1]) == [0, 1]
+def test_pick_questions_spreads_over_articles(sheet):
+    # 6 from a long article, 1 from a short one: the short one still gets picked
+    questions = [{"id": f"a{i}", "title": "A"} for i in range(6)] + [{"id": "b0", "title": "B"}]
+    picked = [q["id"] for q in sheet.pick_questions(questions)]
+    assert picked == ["a0", "b0", "a1"][: sheet.n_questions]
+
+
+def test_pick_questions_fewer_than_wanted(sheet):
+    questions = [{"id": "a0", "title": "A"}, {"id": "b0", "title": "B"}]
+    assert [q["id"] for q in sheet.pick_questions(questions)] == ["a0", "b0"]
 
 
 def test_rows(sheet, passages):
